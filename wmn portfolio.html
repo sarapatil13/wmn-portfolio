@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>WMN-Portfolio-508</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg:        #fdf6f0;
+    --surface:   #fff9f5;
+    --border:    #ead9cc;
+    --lavender:  #e8e0f5;
+    --mint:      #d8f0e8;
+    --peach:     #fde8d8;
+    --sky:       #d8ecf8;
+    --rose:      #f5dde8;
+    --yellow:    #fdf0d0;
+    --accent:    #b07ec8;
+    --accent2:   #5aab8a;
+    --text:      #3a2e2e;
+    --muted:     #7a6a62;
+    --nav-bg:    #f5eaf8;
+    --nav-active:#b07ec8;
+    --tag-bg:    #ede0f8;
+    --tag-text:  #7a4fa0;
+    --urllc:     #fde8d8;
+    --embb:      #d8ecf8;
+    --mmtc:      #d8f0e8;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* NAV */
+  nav {
+    background: var(--nav-bg);
+    border-bottom: 1.5px solid var(--border);
+    position: sticky; top: 0; z-index: 100;
+    display: flex; align-items: center; gap: 0;
+    padding: 0 2rem;
+  }
+  .nav-brand {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.1rem;
+    color: var(--accent);
+    padding: 1rem 1.5rem 1rem 0;
+    border-right: 1.5px solid var(--border);
+    margin-right: 1rem;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .nav-links { display: flex; align-items: center; gap: 0; flex-wrap: wrap; }
+  .nav-item {
+    position: relative;
+    cursor: pointer;
+  }
+  .nav-link {
+    display: block;
+    padding: 1rem 1.1rem;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--muted);
+    transition: color 0.2s;
+    white-space: nowrap;
+  }
+  .nav-link:hover, .nav-item.active > .nav-link { color: var(--accent); }
+  .nav-item.active > .nav-link { font-weight: 600; }
+  .nav-dropdown {
+    display: none;
+    position: absolute;
+    top: 100%; left: 0;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    min-width: 180px;
+    box-shadow: 0 8px 24px rgba(176,126,200,0.1);
+    z-index: 200;
+  }
+  .nav-item:hover .nav-dropdown { display: block; }
+  .nav-dropdown a {
+    display: block;
+    padding: 0.6rem 1.1rem;
+    font-size: 0.84rem;
+    color: var(--muted);
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+    text-decoration: none;
+  }
+  .nav-dropdown a:hover { background: var(--lavender); color: var(--accent); }
+
+  /* PAGES */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #f8eef8 0%, #e8f4fc 50%, #f0faf4 100%);
+    border-bottom: 1.5px solid var(--border);
+    padding: 5rem 2rem 4rem;
+    text-align: center;
+  }
+  .hero-eyebrow {
+    display: inline-block;
+    background: var(--tag-bg);
+    color: var(--tag-text);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.35rem 0.9rem;
+    border-radius: 99px;
+    margin-bottom: 1.2rem;
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+    color: var(--text);
+    line-height: 1.15;
+    margin-bottom: 0.8rem;
+  }
+  .hero p {
+    color: var(--muted);
+    font-size: 1.05rem;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  /* CONTENT */
+  .container { max-width: 900px; margin: 0 auto; padding: 3rem 2rem; }
+
+  /* CARDS */
+  .card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    padding: 1.8rem;
+    margin-bottom: 1.5rem;
+  }
+  .card h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.25rem;
+    margin-bottom: 0.6rem;
+    color: var(--text);
+  }
+  .card h3 {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 0.4rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .card p { color: var(--muted); font-size: 0.94rem; line-height: 1.7; }
+
+  /* EXP GRID */
+  .exp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.2rem; }
+  .exp-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 1.4rem;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .exp-card:hover { box-shadow: 0 6px 20px rgba(176,126,200,0.13); transform: translateY(-2px); }
+  .exp-num {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+  .exp-card h3 { font-size: 0.97rem; font-weight: 600; margin-bottom: 0.5rem; color: var(--text); }
+  .exp-card p { font-size: 0.87rem; color: var(--muted); line-height: 1.6; }
+
+  /* KEY TAKEAWAYS */
+  .key-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.2rem; margin-top: 1.5rem; }
+  .key-card {
+    background: linear-gradient(135deg, var(--lavender), var(--peach));
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 1.4rem;
+  }
+  .key-card h3 { font-size: 0.9rem; font-weight: 600; color: var(--accent); margin-bottom: 0.5rem; }
+  .key-card p { font-size: 0.87rem; color: var(--text); line-height: 1.6; }
+
+  /* SECTION TITLE */
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.7rem;
+    margin-bottom: 0.4rem;
+    color: var(--text);
+  }
+  .section-sub {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-bottom: 2rem;
+  }
+
+  /* STATS ROW */
+  .stats-row { display: flex; flex-wrap: wrap; gap: 1rem; margin: 2rem 0; }
+  .stat-box {
+    flex: 1 1 130px;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 1.2rem 1rem;
+    text-align: center;
+  }
+  .stat-val {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.8rem;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+  .stat-label { font-size: 0.78rem; color: var(--muted); font-weight: 500; }
+
+  /* TAGS */
+  .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0; }
+  .tag {
+    background: var(--tag-bg);
+    color: var(--tag-text);
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.3rem 0.8rem;
+    border-radius: 99px;
+  }
+  .tag.green { background: var(--mint); color: #2a7a58; }
+  .tag.blue  { background: var(--sky);  color: #2a5a8a; }
+  .tag.peach { background: var(--peach); color: #a05030; }
+
+  /* SLICE CARDS */
+  .slice-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.2rem; margin: 1.5rem 0; }
+  .slice-card { border-radius: 14px; padding: 1.5rem; border: 1.5px solid var(--border); }
+  .slice-card.urllc { background: var(--urllc); }
+  .slice-card.embb  { background: var(--embb); }
+  .slice-card.mmtc  { background: var(--mmtc); }
+  .slice-name { font-weight: 700; font-size: 1rem; margin-bottom: 0.8rem; color: var(--text); }
+  .slice-row { display: flex; justify-content: space-between; font-size: 0.83rem; padding: 0.25rem 0; border-bottom: 1px solid rgba(0,0,0,0.06); color: var(--muted); }
+  .slice-row:last-child { border-bottom: none; }
+  .slice-row span:last-child { font-weight: 600; color: var(--text); }
+
+  /* TABLE */
+  table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin-top: 1rem; }
+  th { background: var(--lavender); color: var(--accent); font-weight: 600; padding: 0.7rem 1rem; text-align: left; }
+  td { padding: 0.65rem 1rem; border-bottom: 1px solid var(--border); color: var(--muted); }
+  tr:last-child td { border-bottom: none; font-weight: 600; color: var(--text); background: var(--peach); }
+
+  /* CODE BLOCK */
+  pre {
+    background: #2d2040;
+    color: #e8d8f8;
+    border-radius: 12px;
+    padding: 1.4rem;
+    font-size: 0.8rem;
+    overflow-x: auto;
+    line-height: 1.7;
+    margin: 1.2rem 0;
+  }
+  code { font-family: 'Fira Code', 'Courier New', monospace; }
+
+  /* LAYERS */
+  .layer-list { display: flex; flex-direction: column; gap: 1rem; margin: 1.5rem 0; }
+  .layer {
+    display: flex; gap: 1.2rem; align-items: flex-start;
+    background: var(--surface); border: 1.5px solid var(--border);
+    border-radius: 14px; padding: 1.3rem;
+  }
+  .layer-icon { font-size: 1.6rem; flex-shrink: 0; }
+  .layer-body h3 { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.35rem; color: var(--text); }
+  .layer-body p { font-size: 0.86rem; color: var(--muted); line-height: 1.65; }
+
+  /* MODULE TABLE */
+  .mod-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; margin-top: 1rem; }
+  .mod-table th { background: var(--mint); color: #2a7a58; font-weight: 600; padding: 0.6rem 1rem; text-align: left; }
+  .mod-table td { padding: 0.6rem 1rem; border-bottom: 1px solid var(--border); color: var(--muted); }
+  .mod-table td:first-child { font-weight: 600; color: var(--text); font-family: monospace; font-size: 0.82rem; }
+
+  /* COMPARE */
+  .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin: 1.5rem 0; }
+  .compare-box { border-radius: 14px; padding: 1.4rem; border: 1.5px solid var(--border); }
+  .compare-box.bad { background: var(--rose); }
+  .compare-box.good { background: var(--mint); }
+  .compare-box h3 { font-size: 0.92rem; font-weight: 700; margin-bottom: 0.8rem; }
+  .compare-box ul { list-style: none; }
+  .compare-box ul li { font-size: 0.85rem; color: var(--text); padding: 0.2rem 0; line-height: 1.5; }
+
+  /* CHALLENGES */
+  .challenge-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+  .challenge-card {
+    background: var(--surface); border: 1.5px solid var(--border);
+    border-radius: 14px; padding: 1.3rem;
+  }
+  .challenge-icon { font-size: 1.4rem; margin-bottom: 0.5rem; }
+  .challenge-card h3 { font-size: 0.88rem; font-weight: 600; margin-bottom: 0.4rem; color: var(--text); }
+  .challenge-card p { font-size: 0.83rem; color: var(--muted); line-height: 1.6; }
+
+  /* ABOUT */
+  .about-hero {
+    background: linear-gradient(135deg, var(--lavender), var(--peach));
+    border-radius: 20px;
+    padding: 2.5rem;
+    text-align: center;
+    margin-bottom: 2rem;
+    border: 1.5px solid var(--border);
+  }
+  .avatar {
+    width: 80px; height: 80px;
+    background: var(--accent);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Serif Display', serif;
+    font-size: 2rem; color: #fff;
+    margin: 0 auto 1rem;
+  }
+  .about-hero h2 { font-family: 'DM Serif Display', serif; font-size: 1.8rem; margin-bottom: 0.3rem; }
+  .about-hero p { color: var(--muted); font-size: 0.92rem; }
+  .info-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; }
+  .info-item { background: var(--surface); border: 1.5px solid var(--border); border-radius: 12px; padding: 1rem 1.2rem; }
+  .info-item .label { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; color: var(--accent); margin-bottom: 0.3rem; }
+  .info-item .value { font-size: 0.9rem; font-weight: 500; color: var(--text); }
+
+  /* REPORT EMBED */
+  .embed-wrap {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .embed-header {
+    background: var(--lavender);
+    padding: 1rem 1.5rem;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .embed-header span { font-size: 0.9rem; font-weight: 600; color: var(--accent); }
+  .embed-link {
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 0.4rem 0.9rem;
+    border-radius: 8px;
+  }
+  iframe { display: block; width: 100%; border: none; }
+
+  /* SUBPAGE CARDS */
+  .subpage-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1.2rem; margin-top: 1.5rem; }
+  .subpage-card {
+    background: var(--surface); border: 1.5px solid var(--border);
+    border-radius: 14px; padding: 1.5rem;
+    cursor: pointer; transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .subpage-card:hover { box-shadow: 0 6px 20px rgba(176,126,200,0.15); transform: translateY(-3px); }
+  .subpage-card .emoji { font-size: 1.8rem; margin-bottom: 0.7rem; }
+  .subpage-card h3 { font-size: 0.97rem; font-weight: 600; margin-bottom: 0.4rem; color: var(--text); }
+  .subpage-card p { font-size: 0.83rem; color: var(--muted); line-height: 1.55; }
+
+  /* BREADCRUMB */
+  .breadcrumb {
+    font-size: 0.82rem; color: var(--muted);
+    padding: 0.8rem 2rem;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg);
+  }
+  .breadcrumb span { color: var(--accent); cursor: pointer; font-weight: 500; }
+
+  /* OBJ LIST */
+  .obj-list { display: flex; flex-direction: column; gap: 1rem; margin-top: 1.5rem; }
+  .obj-item {
+    display: flex; gap: 1.2rem; align-items: flex-start;
+    background: var(--surface); border: 1.5px solid var(--border);
+    border-radius: 14px; padding: 1.3rem;
+  }
+  .obj-num {
+    background: var(--lavender); color: var(--accent);
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em;
+    padding: 0.3rem 0.7rem; border-radius: 8px; flex-shrink: 0;
+    height: fit-content; margin-top: 2px;
+  }
+  .obj-item h3 { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.35rem; color: var(--text); }
+  .obj-item p { font-size: 0.86rem; color: var(--muted); line-height: 1.65; }
+
+  /* GUIDE CARD */
+  .guide-card {
+    background: linear-gradient(135deg, var(--mint), var(--sky));
+    border: 1.5px solid var(--border);
+    border-radius: 16px; padding: 1.8rem;
+    margin-top: 1.5rem;
+  }
+  .guide-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.4rem; color: var(--text); }
+  .guide-card p { font-size: 0.88rem; color: var(--muted); line-height: 1.65; margin-top: 0.5rem; }
+
+  @media (max-width: 600px) {
+    .compare-grid { grid-template-columns: 1fr; }
+    nav { padding: 0 1rem; }
+    .container { padding: 2rem 1rem; }
+    .hero { padding: 3rem 1rem 2.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand" onclick="showPage('home')">WMN-Portfolio-508</div>
+  <div class="nav-links">
+    <div class="nav-item" id="nav-home">
+      <div class="nav-link" onclick="showPage('home')">Home</div>
+    </div>
+    <div class="nav-item" id="nav-report">
+      <div class="nav-link" onclick="showPage('report')">Report</div>
+    </div>
+    <div class="nav-item" id="nav-learning">
+      <div class="nav-link" onclick="showPage('learning')">Learning</div>
+    </div>
+    <div class="nav-item" id="nav-project">
+      <div class="nav-link" onclick="showPage('project')">Course Project ▾</div>
+      <div class="nav-dropdown">
+        <a onclick="showPage('problem')">Problem Statement</a>
+        <a onclick="showPage('objectives')">Objectives</a>
+        <a onclick="showPage('architecture')">System Architecture</a>
+        <a onclick="showPage('assignments')">Assignments</a>
+      </div>
+    </div>
+    <div class="nav-item" id="nav-about">
+      <div class="nav-link" onclick="showPage('about')">About</div>
+    </div>
+  </div>
+</nav>
+
+<!-- HOME -->
+<div id="page-home" class="page active">
+  <div class="hero">
+    <div class="hero-eyebrow">WMN · Team 11 · 2025–26</div>
+    <h1>WMN Portfolio</h1>
+    <p>Wireless Mobile Networks — Presented by Sara Patil</p>
+  </div>
+  <div class="container">
+    <p class="section-sub">Welcome to the course portfolio for Wireless and Mobile Networks, documenting experiments, learning outcomes, and the course project on 5G Network Slicing for a Smart Hospital Environment.</p>
+    <div class="subpage-grid">
+      <div class="subpage-card" onclick="showPage('report')">
+        <div class="emoji">📄</div>
+        <h3>Activity Report</h3>
+        <p>Full course activity report — 5G Network Slicing for Smart Hospital Environment.</p>
+      </div>
+      <div class="subpage-card" onclick="showPage('learning')">
+        <div class="emoji">🧠</div>
+        <h3>Learning Outcomes</h3>
+        <p>Key takeaways from 10 experiments and the course project.</p>
+      </div>
+      <div class="subpage-card" onclick="showPage('project')">
+        <div class="emoji">🏥</div>
+        <h3>Course Project</h3>
+        <p>Python-based 5G slicing simulation with real-time monitoring.</p>
+      </div>
+      <div class="subpage-card" onclick="showPage('about')">
+        <div class="emoji">👤</div>
+        <h3>About</h3>
+        <p>Student details, project guide, and institution information.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- REPORT -->
+<div id="page-report" class="page">
+  <div class="hero">
+    <div class="hero-eyebrow">WMN Course Activity · Team 11 · 2025–26</div>
+    <h1>Activity Report</h1>
+    <p>5G Network Slicing for Smart Hospital Environment</p>
+  </div>
+  <div class="container">
+    <div class="embed-wrap">
+      <div class="embed-header">
+        <span>📎 Course Activity Report — PDF</span>
+        <a class="embed-link" href="https://drive.google.com/file/d/1tRWft4iiiqgxQtjym53NP06eVkCcSRg8/view?usp=sharing" target="_blank">Open in Drive ↗</a>
+      </div>
+      <iframe src="https://drive.google.com/file/d/1tRWft4iiiqgxQtjym53NP06eVkCcSRg8/preview" height="600"></iframe>
+    </div>
+    <p style="margin-top:1rem; font-size:0.85rem; color:var(--muted);">If the PDF doesn't load, <a href="https://drive.google.com/file/d/1tRWft4iiiqgxQtjym53NP06eVkCcSRg8/view?usp=sharing" target="_blank" style="color:var(--accent);">open it directly on Google Drive ↗</a></p>
+  </div>
+</div>
+
+<!-- LEARNING -->
+<div id="page-learning" class="page">
+  <div class="hero">
+    <div class="hero-eyebrow">WMN · 2025–26</div>
+    <h1>Learning Outcomes</h1>
+    <p>Key takeaways from experiments, assignments, and the course project.</p>
+  </div>
+  <div class="container">
+    <h2 class="section-title">Experiments &amp; Assignments</h2>
+    <p class="section-sub">10 hands-on experiments covering wireless propagation to full 5G core deployment.</p>
+    <div class="exp-grid">
+      <div class="exp-card">
+        <div class="exp-num">EXP 01</div>
+        <h3>Wireless Propagation Models</h3>
+        <p>Studied Free Space, Two-Ray Ground, and Log-Distance models. Understood how path loss increases with distance and how obstructions affect signal strength — foundational for placing 5G base stations.</p>
+      </div>
+      <div class="exp-card">
+        <div class="exp-num">EXP 02</div>
+        <h3>Mobility Models</h3>
+        <p>Explored Random Waypoint and Gauss-Markov models. Observed how node movement patterns directly affect network topology, routing stability, and handover frequency in mobile networks.</p>
+      </div>
+      <div class="exp-card">
+        <div class="exp-num">EXP 03</div>
+        <h3>Traffic Analysis — Throughput, Delay &amp; RTT</h3>
+        <p>Measured network performance with iperf3 and ping. Learned that RTT and throughput are inversely related under load, and that TCP congestion control significantly shapes observed bandwidth.</p>
+      </div>
+      <div class="exp-card">
+        <div class="exp-num">EXP 04</div>
+        <h3>Packet Capture with Wireshark</h3>
+        <p>Captured and dissected live traffic. Identified protocol distribution (TCP/UDP/ICMP), analysed packet size distributions, and detected retransmissions — skills directly applicable to diagnosing QoS issues.</p>
+      </div>
+      <div class="exp-card">
+        <div class="exp-num">EXP 05</div>
+        <h3>Active vs. Passive Scanning</h3>
+        <p>Compared probe-request scanning against passive listening. Active scanning discovers networks faster but exposes the device; passive scanning is stealthier and energy-efficient — a key trade-off in IoT (mMTC) devices.</p>
+      </div>
+      <div class="exp-card">
+        <div class="exp-num">EXP 06</div>
+        <h3>Wireless Handover Between Access Points</h3>
+        <p>Simulated UE movement between cells and measured handover latency. Observed the trade-off between handover trigger threshold and ping-pong effect — critical for URLLC applications where interruption is unacceptable.</p>
+      </div>
+      <div class="exp-card">
+        <div class="exp-num">EXP 07</div>
+        <h3>Network Slicing with S-NSSAI</h3>
+        <p>Configured slice identifiers and observed per-slice QoS enforcement. This experiment directly underpinned the course project — learning that slice isolation requires both RAN and core-level enforcement.</p>
+      </div>
+      <div class="exp-card">
+        <div class="exp-num">EXP 08</div>
+        <h3>Edge vs. Cloud Latency Comparison</h3>
+        <p>Measured latency for compute offloading at edge vs. central cloud. Edge reduced round-trip latency by 60–80% for latency-sensitive workloads — validating the need for MEC in surgical robot control loops.</p>
+      </div>
+      <div class="exp-card">
+        <div class="exp-num">EXP 09</div>
+        <h3>End-to-End UE–Internet Communication</h3>
+        <p>Traced packets from UE through AMF, SMF, UPF to the internet. Understood the 5G user plane function chain and the role of PDU sessions in carrying application data.</p>
+      </div>
+      <div class="exp-card">
+        <div class="exp-num">EXP 10</div>
+        <h3>5G Core Monitoring with Prometheus</h3>
+        <p>Set up a Prometheus scrape endpoint and Grafana dashboard. Learned that real-time observability is essential for any production 5G deployment — a skill put directly into practice in our course project.</p>
+      </div>
+    </div>
+
+    <h2 class="section-title" style="margin-top:3rem;">Course Project Takeaways</h2>
+    <p class="section-sub">Three core insights from building the 5G smart hospital simulation.</p>
+    <div class="key-grid">
+      <div class="key-card">
+        <h3>KEY 01 · Slice Isolation is Non-Negotiable in Healthcare</h3>
+        <p>Without logical isolation, an eMBB imaging transfer can starve a URLLC surgical robot of bandwidth. 5G slicing makes QoS guarantees enforceable rather than aspirational.</p>
+      </div>
+      <div class="key-card">
+        <h3>KEY 02 · Automated Emergency Response Saves Lives</h3>
+        <p>Human-in-the-loop IT intervention during a surgical emergency is too slow. Automated threshold-triggered reallocation (sub-second) is the only viable design for life-critical networks.</p>
+      </div>
+      <div class="key-card">
+        <h3>KEY 03 · Observability is as Important as Performance</h3>
+        <p>A network that performs well but cannot be monitored provides false confidence. Prometheus + Streamlit gave full visibility into every slice metric in real time — essential for hospital network operations.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- COURSE PROJECT -->
+<div id="page-project" class="page">
+  <div class="hero">
+    <div class="hero-eyebrow">WMN Course Project · Team 11 · 2025–26</div>
+    <h1>5G Network Slicing for Smart Hospital Environment</h1>
+    <p>A Python-based simulation of a complete 5G network slicing architecture — three isolated virtual slices, 13 modelled hospital devices, automated emergency bandwidth reallocation, and a real-time Prometheus + Streamlit monitoring stack.</p>
+  </div>
+  <div class="container">
+    <div class="tags">
+      <span class="tag">Python</span>
+      <span class="tag">Streamlit</span>
+      <span class="tag">Prometheus</span>
+      <span class="tag blue">Open5GS (simulated)</span>
+      <span class="tag green">Ubuntu 20.04</span>
+    </div>
+
+    <h2 class="section-title" style="margin-top:2rem;">Key Numbers</h2>
+    <div class="stats-row">
+      <div class="stat-box"><div class="stat-val">&lt; 1 ms</div><div class="stat-label">URLLC Latency</div></div>
+      <div class="stat-box"><div class="stat-val">13</div><div class="stat-label">Hospital Devices</div></div>
+      <div class="stat-box"><div class="stat-val">99.9999%</div><div class="stat-label">URLLC Reliability</div></div>
+      <div class="stat-box"><div class="stat-val">1,600 Mbps</div><div class="stat-label">Total Bandwidth</div></div>
+      <div class="stat-box"><div class="stat-val">~16%</div><div class="stat-label">CPU Usage</div></div>
+      <div class="stat-box"><div class="stat-val">~60 MB</div><div class="stat-label">RAM Usage</div></div>
+    </div>
+
+    <h2 class="section-title" style="margin-top:2rem;">Network Slices</h2>
+    <div class="slice-grid">
+      <div class="slice-card urllc">
+        <div class="slice-name">⚡ URLLC</div>
+        <div class="slice-row"><span>Devices</span><span>Surgical Robots, ICU Monitors, Emergency Alert</span></div>
+        <div class="slice-row"><span>Latency</span><span>&lt; 1 ms</span></div>
+        <div class="slice-row"><span>Normal BW</span><span>500 Mbps</span></div>
+        <div class="slice-row"><span>Emergency BW</span><span>950 Mbps</span></div>
+        <div class="slice-row"><span>Reliability</span><span>99.9999%</span></div>
+      </div>
+      <div class="slice-card embb">
+        <div class="slice-name">📡 eMBB</div>
+        <div class="slice-row"><span>Devices</span><span>Patient Records, Medical Imaging, Video Consult</span></div>
+        <div class="slice-row"><span>Latency</span><span>&lt; 10 ms</span></div>
+        <div class="slice-row"><span>Normal BW</span><span>1,000 Mbps</span></div>
+        <div class="slice-row"><span>Emergency BW</span><span>600 Mbps (−40%)</span></div>
+        <div class="slice-row"><span>Reliability</span><span>99.9%</span></div>
+      </div>
+      <div class="slice-card mmtc">
+        <div class="slice-name">🌐 mMTC</div>
+        <div class="slice-row"><span>Devices</span><span>Bed Trackers, Temp Sensors, Drug Dispensers</span></div>
+        <div class="slice-row"><span>Latency</span><span>&lt; 100 ms</span></div>
+        <div class="slice-row"><span>Normal BW</span><span>100 Mbps</span></div>
+        <div class="slice-row"><span>Emergency BW</span><span>50 Mbps (−50%)</span></div>
+        <div class="slice-row"><span>Scalability</span><span>200+ devices</span></div>
+      </div>
+    </div>
+
+    <h2 class="section-title" style="margin-top:2.5rem;">Sub-pages</h2>
+    <div class="subpage-grid">
+      <div class="subpage-card" onclick="showPage('problem')">
+        <div class="emoji">🎯</div>
+        <h3>Problem Statement</h3>
+        <p>The challenge of managing diverse QoS requirements in a smart hospital on a single shared network.</p>
+      </div>
+      <div class="subpage-card" onclick="showPage('objectives')">
+        <div class="emoji">💡</div>
+        <h3>Objectives &amp; Motivation</h3>
+        <p>Why 5G slicing is the right architecture, and what this project set out to demonstrate.</p>
+      </div>
+      <div class="subpage-card" onclick="showPage('architecture')">
+        <div class="emoji">🏗️</div>
+        <h3>System Architecture</h3>
+        <p>The layered architecture: Hospital Devices → 5G Slicing Engine → Metrics → Dashboard.</p>
+      </div>
+      <div class="subpage-card" onclick="showPage('assignments')">
+        <div class="emoji">🧪</div>
+        <h3>Assignments</h3>
+        <p>10 lab experiments covering wireless fundamentals to full 5G core deployment.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROBLEM STATEMENT -->
+<div id="page-problem" class="page">
+  <div class="breadcrumb"><span onclick="showPage('project')">Course Project</span> › Problem Statement</div>
+  <div class="hero">
+    <div class="hero-eyebrow">Course Project · 5G Network Slicing for Smart Hospital</div>
+    <h1>Problem Statement</h1>
+  </div>
+  <div class="container">
+    <div class="card">
+      <h2>Core Problem</h2>
+      <p>Design and simulate a 5G network slicing system for a smart hospital where critical slices (surgical robots, ICU monitors, emergency alerts) are guaranteed low latency under URLLC, patient data transfer uses eMBB, and IoT sensors use mMTC — with dynamic resource reallocation during emergency scenarios to ensure life-critical communications are never disrupted.</p>
+    </div>
+    <div class="card">
+      <p>A modern hospital operates dozens of device categories simultaneously. Surgical robots require sub-millisecond latency and ultra-high reliability. Medical imaging systems consume gigabits of bandwidth. ICU monitors demand continuous connectivity. Hundreds of low-power IoT sensors track patient vitals, bed occupancy, and environmental conditions. Managing all of these on a conventional best-effort network creates unacceptable clinical risks — a network congestion event during a robotic surgery could directly endanger a patient's life.</p>
+    </div>
+    <div class="card">
+      <p>Traditional WiFi and LAN infrastructure cannot simultaneously satisfy the conflicting QoS requirements of these device categories. A single traffic spike from a radiology CT scan upload can degrade latency for a surgical robot in real time. There is no mechanism to guarantee isolation, priority, or automatic emergency response.</p>
+    </div>
+
+    <h2 class="section-title" style="margin-top:2.5rem;">Specific Challenges Addressed</h2>
+    <div class="challenge-grid">
+      <div class="challenge-card">
+        <div class="challenge-icon">⚡</div>
+        <h3>Network Overload During Emergencies</h3>
+        <p>Emergency scenarios cause sudden URLLC traffic spikes. Without automated reallocation, latency for surgical systems can exceed safe thresholds within seconds of a spike.</p>
+      </div>
+      <div class="challenge-card">
+        <div class="challenge-icon">⚖️</div>
+        <h3>Conflicting QoS Requirements</h3>
+        <p>URLLC devices need &lt; 1 ms and 99.9999% reliability. eMBB devices need 1 Gbps throughput. mMTC needs to support 200+ low-power devices. These requirements are fundamentally in conflict on shared infrastructure.</p>
+      </div>
+      <div class="challenge-card">
+        <div class="challenge-icon">🤖</div>
+        <h3>No Human-in-the-Loop for Emergency Response</h3>
+        <p>In a life-critical emergency, a human IT administrator cannot respond fast enough to reallocate bandwidth. The system must detect threshold breaches and act autonomously within milliseconds.</p>
+      </div>
+      <div class="challenge-card">
+        <div class="challenge-icon">📡</div>
+        <h3>Scalable IoT Connectivity</h3>
+        <p>Conventional networks degrade as IoT device count grows. The mMTC slice must support 200+ low-power hospital sensors without consuming bandwidth needed by critical systems.</p>
+      </div>
+      <div class="challenge-card">
+        <div class="challenge-icon">👁️</div>
+        <h3>Lack of Real-Time Observability</h3>
+        <p>Hospital network operations need full visibility into per-slice QoS metrics in real time. Traditional network monitoring tools do not expose slice-level granularity.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- OBJECTIVES -->
+<div id="page-objectives" class="page">
+  <div class="breadcrumb"><span onclick="showPage('project')">Course Project</span> › Objectives &amp; Motivation</div>
+  <div class="hero">
+    <div class="hero-eyebrow">Course Project · 5G Network Slicing for Smart Hospital</div>
+    <h1>Objectives &amp; Motivation</h1>
+  </div>
+  <div class="container">
+    <h2 class="section-title">Project Objectives</h2>
+    <div class="obj-list">
+      <div class="obj-item">
+        <div class="obj-num">OBJ 01</div>
+        <div>
+          <h3>Simulate a Complete 5G Slicing Stack</h3>
+          <p>Build a Python-based simulator implementing all three 3GPP slice types — URLLC, eMBB, and mMTC — with enforced QoS parameters, running on Ubuntu 20.04 without physical radio hardware.</p>
+        </div>
+      </div>
+      <div class="obj-item">
+        <div class="obj-num">OBJ 02</div>
+        <div>
+          <h3>Model 13 Real Hospital Devices</h3>
+          <p>Create device objects for surgical robots, ICU monitors, emergency alert systems, patient record systems, medical imaging, video consultations, bed trackers, temperature sensors, and drug dispensers — each with accurate QoS profiles.</p>
+        </div>
+      </div>
+      <div class="obj-item">
+        <div class="obj-num">OBJ 03</div>
+        <div>
+          <h3>Automate Emergency Resource Reallocation</h3>
+          <p>Implement threshold-based detection (URLLC load &gt; 80%, latency &gt; 5 ms, packet loss &gt; 1%) triggering automatic bandwidth reallocation — URLLC boosted to 950 Mbps within one simulation cycle, with no human intervention.</p>
+        </div>
+      </div>
+      <div class="obj-item">
+        <div class="obj-num">OBJ 04</div>
+        <div>
+          <h3>Deploy a Real-Time Monitoring Stack</h3>
+          <p>Export per-slice QoS metrics via a Prometheus scrape endpoint at :8000 and visualise them on a Streamlit dashboard refreshing every 2 seconds, with optional Grafana integration.</p>
+        </div>
+      </div>
+      <div class="obj-item">
+        <div class="obj-num">OBJ 05</div>
+        <div>
+          <h3>Demonstrate Life-Critical Communication Continuity</h3>
+          <p>Prove through simulation results that URLLC latency stays below 1 ms even during peak load — validating the system's suitability for real-world hospital deployment.</p>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="section-title" style="margin-top:3rem;">Motivation</h2>
+    <p class="section-sub">Why 5G Slicing? Why a Hospital?</p>
+    <div class="card">
+      <p>Smart hospitals are arguably the most demanding deployment environment for wireless networks — they simultaneously need the fastest possible latency (surgical robots), the highest possible throughput (medical imaging), and the widest possible IoT coverage (patient sensors). No other wireless technology other than 5G with network slicing can satisfy all three at the same time on a single shared infrastructure. A hospital network failure is not an inconvenience — it can directly cost lives. This makes it the ideal domain to demonstrate the real-world value of 5G slicing guarantees.</p>
+    </div>
+
+    <div class="compare-grid">
+      <div class="compare-box bad">
+        <h3>⚠️ Traditional WiFi / LAN</h3>
+        <ul>
+          <li>⚠️ Average latency &gt; 50 ms</li>
+          <li>⚠️ Best-effort QoS only</li>
+          <li>⚠️ All traffic competes equally</li>
+          <li>⚠️ Manual IT emergency response</li>
+          <li>⚠️ Degrades with IoT scale</li>
+          <li>⚠️ Single point of failure</li>
+        </ul>
+      </div>
+      <div class="compare-box good">
+        <h3>✅ 5G Network Slicing</h3>
+        <ul>
+          <li>✅ &lt; 1 ms URLLC latency</li>
+          <li>✅ Per-slice SLA guaranteed</li>
+          <li>✅ 3-tier priority with isolation</li>
+          <li>✅ Automatic reallocation in ms</li>
+          <li>✅ mMTC supports 200+ devices</li>
+          <li>✅ 99.9999% critical reliability</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SYSTEM ARCHITECTURE -->
+<div id="page-architecture" class="page">
+  <div class="breadcrumb"><span onclick="showPage('project')">Course Project</span> › System Architecture</div>
+  <div class="hero">
+    <div class="hero-eyebrow">Course Project · 5G Network Slicing for Smart Hospital</div>
+    <h1>System Architecture</h1>
+  </div>
+  <div class="container">
+    <h2 class="section-title">Layered Architecture</h2>
+    <div class="layer-list">
+      <div class="layer">
+        <div class="layer-icon">🏥</div>
+        <div class="layer-body">
+          <h3>Layer 1 · Hospital Devices</h3>
+          <p>13 Python device objects, each with a <code>slice_type</code> attribute and QoS requirements (<code>max_latency</code>, <code>min_bandwidth</code>, <code>reliability_target</code>). Defined in <code>hospital_devices.py</code>.<br><br>
+          <strong>URLLC (5):</strong> Surgical Robot ×2, ICU Monitor ×2, Emergency Alert ×1 &nbsp;|&nbsp; <strong>eMBB (5):</strong> Patient Records ×2, Medical Imaging ×2, Video Consult ×1 &nbsp;|&nbsp; <strong>mMTC (3):</strong> Bed Tracker ×2, Temp Sensor ×2, Drug Dispenser ×1</p>
+        </div>
+      </div>
+      <div class="layer">
+        <div class="layer-icon">⚙️</div>
+        <div class="layer-body">
+          <h3>Layer 2 · 5G Slicing Engine</h3>
+          <p>Manages slice configuration, device admission, and QoS enforcement. <code>slice_config.py</code> defines bandwidth and latency targets per slice. <code>network_simulator.py</code> generates probabilistic QoS metrics at 1 Hz.</p>
+        </div>
+      </div>
+      <div class="layer">
+        <div class="layer-icon">🚨</div>
+        <div class="layer-body">
+          <h3>Layer 3 · Emergency Reallocation Engine</h3>
+          <p>The <code>EmergencyDetector</code> class in <code>emergency_scenario.py</code> monitors three conditions simultaneously. Any breach triggers autonomous reallocation: URLLC 500 → 950 Mbps, eMBB 1000 → 600 Mbps, mMTC 100 → 50 Mbps. Total 1,600 Mbps preserved. Recovery restores normal allocations after 3 consecutive below-threshold samples.</p>
+        </div>
+      </div>
+      <div class="layer">
+        <div class="layer-icon">📊</div>
+        <div class="layer-body">
+          <h3>Layer 4 · Metrics &amp; Monitoring</h3>
+          <p><code>metrics_exporter.py</code> exposes 15+ Prometheus gauge/counter metrics at <code>http://localhost:8000/metrics</code>. <code>open5gs_monitor.py</code> simulates 5G core health (amfd / smfd / upfd). Optional Grafana instance scrapes :8000.</p>
+        </div>
+      </div>
+      <div class="layer">
+        <div class="layer-icon">🖥️</div>
+        <div class="layer-body">
+          <h3>Layer 5 · Visualisation</h3>
+          <p><code>enhanced_dashboard.py</code> — a Streamlit app at <code>localhost:8501</code> auto-refreshing every 2 seconds. Panels: per-slice KPI cards, time-series charts, emergency state indicator, bandwidth allocation bar chart, Open5GS service health, and a 13-device status grid.</p>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="section-title" style="margin-top:2.5rem;">Source Modules</h2>
+    <table class="mod-table">
+      <tr><th>Module</th><th>Purpose</th></tr>
+      <tr><td>enhanced_main.py</td><td>Entry point — spawns all threads, handles graceful shutdown</td></tr>
+      <tr><td>slice_config.py</td><td>URLLC, eMBB, mMTC slice dataclasses with QoS params</td></tr>
+      <tr><td>hospital_devices.py</td><td>13 device objects with slice assignments and QoS profiles</td></tr>
+      <tr><td>network_simulator.py</td><td>Core probabilistic QoS metric generation at 1 Hz</td></tr>
+      <tr><td>emergency_scenario.py</td><td>EmergencyDetector class + bandwidth reallocation logic</td></tr>
+      <tr><td>metrics_exporter.py</td><td>Prometheus HTTP endpoint at :8000</td></tr>
+      <tr><td>open5gs_monitor.py</td><td>Simulated 5G core (amfd/smfd/upfd) health tracking</td></tr>
+      <tr><td>enhanced_dashboard.py</td><td>Streamlit dashboard at :8501 — all KPI panels</td></tr>
+    </table>
+
+    <h2 class="section-title" style="margin-top:2.5rem;">Emergency Reallocation Algorithm</h2>
+    <pre><code># EmergencyDetector — emergency_scenario.py
+def detect_and_reallocate(urllc_metrics):
+    # Step 1: Check any threshold breach
+    if urllc_load > 0.80 or latency_ms > 5 or packet_loss > 0.01:
+        emergency_active = True
+        # Step 2: Compute new allocations (total = 1,600 Mbps preserved)
+        urllc_bw = 950  # +450 Mbps
+        embb_bw  = 600  # -400 Mbps (40% reduction)
+        mmtc_bw  =  50  # -50 Mbps  (50% reduction)
+        # Step 3: Apply immediately — surgical robots + ICU prioritised
+        slice_config.update(urllc_bw, embb_bw, mmtc_bw)
+    # Step 4: Recover after 3 consecutive below-threshold samples
+    elif consecutive_ok >= 3:
+        slice_config.restore_normal()  # 500 / 1000 / 100 Mbps</code></pre>
+
+    <h2 class="section-title" style="margin-top:2.5rem;">Results Summary</h2>
+    <table>
+      <tr><th>Slice</th><th>Normal BW</th><th>Emergency BW</th><th>Change</th><th>Latency</th><th>Reliability</th></tr>
+      <tr><td>URLLC</td><td>500 Mbps</td><td>950 Mbps</td><td>+450 ↑</td><td>&lt; 1 ms</td><td>99.9999%</td></tr>
+      <tr><td>eMBB</td><td>1,000 Mbps</td><td>600 Mbps</td><td>−400 ↓</td><td>&lt; 10 ms</td><td>99.9%</td></tr>
+      <tr><td>mMTC</td><td>100 Mbps</td><td>50 Mbps</td><td>−50 ↓</td><td>&lt; 100 ms</td><td>99%</td></tr>
+      <tr><td>Total</td><td>1,600 Mbps</td><td>1,600 Mbps</td><td>0 preserved ✓</td><td>—</td><td>—</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ASSIGNMENTS -->
+<div id="page-assignments" class="page">
+  <div class="breadcrumb"><span onclick="showPage('project')">Course Project</span> › Assignments</div>
+  <div class="hero">
+    <div class="hero-eyebrow">Sara Patil · 01FE23BCS050 · Roll No. 508 · Div E · WMN Lab · 2025–26</div>
+    <h1>Lab Experiments &amp; Assignments</h1>
+    <p>10 Experiments Covered</p>
+  </div>
+  <div class="container">
+    <div class="exp-grid">
+      <div class="exp-card">
+        <div class="exp-num">EXP 01</div>
+        <h3>Propagation Models</h3>
+        <p>Friis, Log-Distance, Log-Normal, Two-Ray Ground, ITU — signal strength comparison</p>
+      </div>
+      <div class="exp-card">
+        <div class="exp-num">EXP 02</div>
+        <h3>Wireless Traffic Capture</h3>
+        <p>Beacon frames, mobility models, distance vs signal, channel modification</p>
+      </div>
+      <div class="exp-card">
+        <div class="exp-num">EXP 03</div>
+        <h3>Active vs Passive Scanning</h3>
+        <p>Traffic analysis, packet capture with Wireshark, spectrum &amp; telemetry</p>
+      </div>
+      <div class="exp-card">
+        <div class="exp-num">EXP 04</div>
+        <h3>Handover</h3>
+        <p>Station movement between AP1 and AP2, active vs passive scanning comparison</p>
+      </div>
+      <div class="exp-card">
+        <div class="exp-num">EXP 05</div>
+        <h3>Open5GS Setup</h3>
+        <p>Kubernetes deployment, AMF/SMF/UPF/NRF core functions, OVS bridges</p>
+      </div>
+      <div class="exp-card">
+        <div class="exp-num">EXP 06</div>
+        <h3>gNB Setup</h3>
+        <p>UERANSIM gNB deployment, NG interface signaling, N2 connection verification</p>
+      </div>
+      <div class="exp-card">
+        <div class="exp-num">EXP 07</div>
+        <h3>UE Registration</h3>
+        <p>PDU session establishment, IP assignment, end-to-end data plane ping via uesimtun0</p>
+      </div>
+      <div class="exp-card">
+        <div class="exp-num">EXP 08</div>
+        <h3>Network Slicing</h3>
+        <p>S-NSSAI configuration, slice-based UE registration behavior</p>
+      </div>
+      <div class="exp-card">
+        <div class="exp-num">EXP 09</div>
+        <h3>Latency Comparison</h3>
+        <p>Edge vs cloud latency — local edge ~0.068 ms avg vs 5G path ~0.092 s</p>
+      </div>
+      <div class="exp-card">
+        <div class="exp-num">EXP 10</div>
+        <h3>End-to-End Communication</h3>
+        <p>UE → gNB → Core → UPF → Internet, verified via ping 8.8.8.8 through uesimtun0</p>
+      </div>
+    </div>
+
+    <h2 class="section-title" style="margin-top:2.5rem;">Full Report</h2>
+    <div class="embed-wrap">
+      <div class="embed-header">
+        <span>📄 Lab Assignments Report — Google Docs</span>
+        <a class="embed-link" href="https://docs.google.com/document/d/1SvdS7DL4EHW29jpjnxNuvIxQSsiPxMDn6arv0BEJ4uo/edit?usp=sharing" target="_blank">Open in Docs ↗</a>
+      </div>
+      <iframe src="https://docs.google.com/document/d/1SvdS7DL4EHW29jpjnxNuvIxQSsiPxMDn6arv0BEJ4uo/preview" height="600"></iframe>
+    </div>
+    <p style="margin-top:1rem; font-size:0.85rem; color:var(--muted);">If the document doesn't load, <a href="https://docs.google.com/document/d/1SvdS7DL4EHW29jpjnxNuvIxQSsiPxMDn6arv0BEJ4uo/edit?usp=sharing" target="_blank" style="color:var(--accent);">open it directly on Google Docs ↗</a></p>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div id="page-about" class="page">
+  <div class="hero">
+    <div class="hero-eyebrow">KLE Technological University · CSE · 2025–26</div>
+    <h1>About</h1>
+  </div>
+  <div class="container">
+    <div class="about-hero">
+      <div class="avatar">S</div>
+      <h2>Sara Patil</h2>
+      <p>01FE23BCS050 · Roll No. 508 · 3rd Year CSE · Division E</p>
+    </div>
+
+    <h2 class="section-title">Project Details</h2>
+    <div class="info-grid" style="margin-bottom:2rem;">
+      <div class="info-item"><div class="label">Course</div><div class="value">Wireless and Mobile Networks (WMN)</div></div>
+      <div class="info-item"><div class="label">Academic Year</div><div class="value">2025–26</div></div>
+      <div class="info-item"><div class="label">Department</div><div class="value">Computer Science &amp; Engineering</div></div>
+      <div class="info-item"><div class="label">Institution</div><div class="value">KLE Technological University, Hubballi – 580 031</div></div>
+      <div class="info-item"><div class="label">Project Type</div><div class="value">Minor Project / Course Activity</div></div>
+      <div class="info-item"><div class="label">GitHub Repository</div><div class="value"><a href="https://github.com/sarapatil13/hospital_5g_slicing" target="_blank" style="color:var(--accent);">github.com/sarapatil13/hospital_5g_slicing</a></div></div>
+    </div>
+
+    <h2 class="section-title">Project Guide</h2>
+    <div class="guide-card">
+      <h3>Prof. Vidya Handur</h3>
+      <p style="color:var(--tag-text); font-size:0.82rem; font-weight:600;">Guide · Department of Computer Science &amp; Engineering</p>
+      <p>We sincerely thank Prof. Vidya Handur for her invaluable guidance, continuous support, and constructive feedback throughout this project. Her expertise in wireless and mobile networks shaped the direction of our work.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    document.getElementById('page-' + id).classList.add('active');
+    const map = { home:'home', report:'report', learning:'learning', project:'project', problem:'project', objectives:'project', architecture:'project', assignments:'project', about:'about' };
+    const navEl = document.getElementById('nav-' + (map[id] || id));
+    if (navEl) navEl.classList.add('active');
+    window.scrollTo(0, 0);
+  }
+  showPage('home');
+</script>
+</body>
+</html>
